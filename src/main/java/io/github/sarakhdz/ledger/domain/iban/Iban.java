@@ -5,9 +5,11 @@ import java.util.Objects;
 
 public record Iban(String value) {
 
+    private static final String NL_IBAN_PATTERN = "NL\\d{2}[A-Z]{4}\\d{10}";
+
     public Iban {
         Objects.requireNonNull(value, "value must not be null");
-        if (!value.matches("NL\\d{2}[A-Z]{4}\\d{10}")) {
+        if (!value.matches(NL_IBAN_PATTERN)) {
             throw new InvalidIbanException("wrong format");
         }
         String rearranged = value.substring(4) + value.substring(0, 4);
