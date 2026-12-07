@@ -44,12 +44,12 @@ public final class StatementService {
                 .orElse(opening);
 
         Money totalIn = monthEntries.stream()
-                .filter(entry -> entry.type() == EntryType.DEPOSIT)
+                .filter(entry -> entry.type().isMoneyIn())
                 .map(LedgerEntry::amount)
                 .reduce(Money.zero("EUR"), Money::add);
 
         Money totalOut = monthEntries.stream()
-                .filter(entry -> entry.type() == EntryType.WITHDRAWAL)
+                .filter(entry -> !entry.type().isMoneyIn())
                 .map(LedgerEntry::amount)
                 .reduce(Money.zero("EUR"), Money::add);
 
